@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/
+demo-data/
+*.csv
+!examples/sample.csv
+*.zip
+.DS_Store
+
+practice/
+*.jsonl

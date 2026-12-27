@@ -1,0 +1,5 @@
+date,type,category,amount,memo,tags
+2000-12-01,income,etc,1000,가상수입,테스트
+2000-12-05,expense,food,50,가상항목A,"데모,테스트"
+2000-12-02,expense,transport,20,가상항목B,테스트
+2000-12-05,expense,food,40,가상항목C,테스트

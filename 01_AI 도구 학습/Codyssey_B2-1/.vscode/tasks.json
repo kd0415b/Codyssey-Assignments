@@ -1,0 +1,16 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "용돈 기입장 예시 실행",
+      "type": "process", "command": "bash", "args": ["demo.sh"],
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": [], "presentation": {"reveal": "always", "clear": true}
+    },
+    {
+      "label": "내 거래 추가",
+      "type": "process", "command": "bash", "args": ["run.sh", "add"],
+      "problemMatcher": [], "presentation": {"reveal": "always", "focus": true}
+    }
+  ]
+}
