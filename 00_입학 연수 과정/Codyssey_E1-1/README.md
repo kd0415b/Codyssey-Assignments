@@ -1,4 +1,12 @@
-# Codyssey 개발 워크스테이션 구축 미션
+# E1-1 · 개발 워크스테이션 구축
+
+[전체 미션](../../README.md) · **결과물 등록**
+
+| 항목 | 안내 |
+| --- | --- |
+| 소스 | [Dockerfile](Dockerfile) · [server.py](server.py) |
+| 실행 | `docker build -t codyssey .` 후 `docker run --rm -p 127.0.0.1:8080:8080 codyssey` |
+| 검증 | [실행 로그](docs/docker_evidence.txt) · [화면 캡처](images/evidence/) |
 
 ## 1. 프로젝트 개요
 
@@ -17,7 +25,7 @@
 9. Git/GitHub를 이용한 버전 관리와 제출 저장소 관리
 10. 실제 오류를 재현하고 원인 확인 → 해결하는 트러블슈팅
 
-GitHub Repository: https://github.com/kd0415b/codyssey_kd
+GitHub Repository: https://github.com/kd0415b/Codyssey-Assignments
 
 ---
 
@@ -87,7 +95,7 @@ Architecture: x86_64
 ## 4. 프로젝트 구조
 
 ```text
-codyssey_kd/
+Codyssey_E1-1/
 ├── Dockerfile
 ├── README.md
 ├── server.py
@@ -126,8 +134,8 @@ pwd
 ls
 ls -la
 cd ~/Desktop
-git clone https://github.com/kd0415b/codyssey_kd
-cd "codyssey_kd/00_입학 연수 과정/Codyssey_E1-1"
+git clone https://github.com/kd0415b/Codyssey-Assignments
+cd "Codyssey-Assignments/00_입학 연수 과정/Codyssey_E1-1"
 mkdir permission_test
 touch hello.py
 cp hello.py hello_copy.py
@@ -141,7 +149,7 @@ cat server.py
 **절대 경로**는 파일 시스템의 시작점부터 전체 위치를 적는다.
 
 ```text
-~/Desktop/codyssey_kd
+~/Desktop/Codyssey-Assignments/00_입학 연수 과정/Codyssey_E1-1
 ```
 
 **상대 경로**는 현재 위치를 기준으로 적는다.
@@ -298,7 +306,7 @@ docker images
 
 ## 9. Docker 이미지와 컨테이너의 차이
 
-**이미지(Image)** 는 컨테이너를 만들기 위한 실행 환경의 원본이다.  
+**이미지(Image)** 는 컨테이너를 만들기 위한 실행 환경의 원본이다.
 Dockerfile을 빌드하면 코드와 실행 환경이 이미지에 포함된다.
 
 **컨테이너(Container)** 는 이미지를 실제로 실행한 인스턴스이다. 하나의 이미지로 여러 개의 컨테이너를 실행할 수 있다.
@@ -470,7 +478,7 @@ docker run -d -p 8082:8080 -v "$(pwd):/app" --name codyssey-bind codyssey
 `-v "$(pwd):/app"`은:
 
 ```text
-호스트 codyssey_kd 폴더
+호스트 Codyssey_E1-1 폴더
         ↕
 컨테이너 /app
 ```
@@ -757,7 +765,7 @@ git config --list
 user.name=강두찬
 user.email=learner@example.com
 init.defaultbranch=main
-remote.origin.url=https://github.com/kd0415b/codyssey_kd.git
+remote.origin.url=https://github.com/kd0415b/Codyssey-Assignments.git
 branch.main.remote=origin
 branch.main.merge=refs/heads/main
 ```
@@ -774,7 +782,7 @@ git push origin main
 실제 push 결과에서 다음과 같이 `main -> main` 반영을 확인했다.
 
 ```text
-To https://github.com/kd0415b/codyssey_kd.git
+To https://github.com/kd0415b/Codyssey-Assignments.git
    c32064b..fa9e78f  main -> main
 ```
 
@@ -782,7 +790,7 @@ To https://github.com/kd0415b/codyssey_kd.git
 
 ![git config and push success](images/evidence/31-git-config-and-push-success.png)
 
-VS Code에서 `codyssey_kd` 저장소를 열고 **소스 제어(Source Control)** 화면에서 현재 `main` 브랜치와 기존 커밋 기록이 정상 표시되는 것도 확인했다.
+VS Code에서 `Codyssey-Assignments` 저장소를 열고 **소스 제어(Source Control)** 화면에서 현재 `main` 브랜치와 기존 커밋 기록이 정상 표시되는 것도 확인했다.
 
 ![VS Code Source Control](images/evidence/32-vscode-source-control.png)
 
@@ -935,8 +943,8 @@ Windows에서는 셸과 Docker 실행 환경에 따라 현재 경로 표현이 �
 재현 순서:
 
 ```bash
-git clone https://github.com/kd0415b/codyssey_kd
-cd "codyssey_kd/00_입학 연수 과정/Codyssey_E1-1"
+git clone https://github.com/kd0415b/Codyssey-Assignments
+cd "Codyssey-Assignments/00_입학 연수 과정/Codyssey_E1-1"
 docker build -t codyssey .
 docker run -d -p 8080:8080 --name codyssey-web codyssey
 curl http://localhost:8080

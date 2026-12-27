@@ -1,4 +1,12 @@
-# CODYSSEY B1-1 Portfolio
+# B1-1 · 반응형 포트폴리오
+
+[전체 미션](../../README.md) · **완료**
+
+| 항목 | 안내 |
+| --- | --- |
+| 소스 | [HTML](index.html) · [CSS](css/style.css) · [JavaScript](js/main.js) |
+| 실행 | `python3 -m http.server 8000 --bind 127.0.0.1` 실행 후 `http://127.0.0.1:8000` 접속 |
+| 검증 | [배포 사이트](https://kd0415b.github.io/codyssey-b1-1/)에서 테마 전환과 프로젝트 표시를 확인합니다. |
 
 순수 HTML, CSS, JavaScript로 제작한 반응형 자기소개 웹페이지입니다.
 
@@ -11,19 +19,6 @@
 - API 로딩·성공·오류·빈 상태 처리
 - 문의 폼 실시간 유효성 검사
 - 맨 위로 이동 버튼
-
-## 파일 구조
-
-```text
-codyssey-b1-1/
-├── index.html
-├── README.md
-├── css/
-│   └── style.css
-├── js/
-│   └── main.js
-└── images/
-```
 
 ## 실행 방법
 

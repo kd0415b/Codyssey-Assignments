@@ -5,8 +5,8 @@
 현재 퀴즈 게임 실행 방법
 
 ```bash
-git clone https://github.com/kd0415b/codyssey_kd.git
-cd "codyssey_kd/00_입학 연수 과정/Codyssey_E1-2"
+git clone https://github.com/kd0415b/Codyssey-Assignments.git
+cd "Codyssey-Assignments/00_입학 연수 과정/Codyssey_E1-2"
 python3 main.py
 ```
 

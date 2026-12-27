@@ -1,4 +1,12 @@
-# 미니 Redis 실습
+# B5-1 · 미니 Redis
+
+[전체 미션](../../README.md) · **예정 · 사전 실습**
+
+| 항목 | 안내 |
+| --- | --- |
+| 소스 | [main.py](main.py) · [store.py](store.py) |
+| 실행 | Python 3.9 이상에서 `python3 main.py --demo` |
+| 검증 | `python3 -m unittest -v` · [테스트 코드](test_store.py) |
 
 VS Code에서 Codyssey_B5-1 폴더를 열고 상단 **터미널 → 새 터미널**을 선택한다. Python 3.9 이상이면 별도 설치가 필요 없다.
 
@@ -50,4 +58,4 @@ EXPIRE는 10초 후에 지우라는 뜻이다. TTL은 남은 초를 올림해 �
 
 ## 5. 확인
 
-`python3 -m unittest -v`는 test_store.py의 자동 검사를 실행하고 각 결과를 보여 준다. 사진에 나온 항목을 바탕으로 만든 로컬 실습판이다. DEL과 EXISTS는 한 번에 키 하나를 받는다. 실제 과제의 허용 언어, 라이브러리, 출력 형식, 메모리 계산 규칙은 원문과 대조해야 한다.
+`python3 -m unittest -v`는 test_store.py의 자동 검사를 실행하고 각 결과를 보여 준다. DEL과 EXISTS는 한 번에 키 하나를 받는다. 실제 과제의 허용 언어, 라이브러리, 출력 형식, 메모리 계산 규칙은 원문과 대조해야 한다.

@@ -1,4 +1,12 @@
-# 나만의 용돈 기입장
+# B2-1 · 나만의 용돈 기입장
+
+[전체 미션](../../README.md) · **진행 중**
+
+| 항목 | 안내 |
+| --- | --- |
+| 소스 | [budget_app](budget_app/) · [run.sh](run.sh) |
+| 실행 | Python 3.10 이상에서 `bash demo.sh`로 가상 거래 4건을 시연합니다. |
+| 검증 | `python3 -m unittest -v` · [테스트 코드](test_app.py) |
 
 Python 3.10 이상 · 표준 라이브러리만 사용 · 터미널에서 실행
 

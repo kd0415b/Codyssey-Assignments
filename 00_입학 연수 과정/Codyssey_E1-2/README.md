@@ -1,4 +1,12 @@
-# CODYSSEY Mission 2 - Python Quiz Game
+# E1-2 · Python 퀴즈 게임
+
+[전체 미션](../../README.md) · **결과물 등록**
+
+| 항목 | 안내 |
+| --- | --- |
+| 소스 | [main.py](main.py) |
+| 실행 | Python 3.10 이상에서 `python3 main.py` |
+| 검증 | 메뉴에서 3번으로 목록을 확인하고 5번으로 종료한 뒤 다시 실행해 저장 상태를 확인합니다. |
 
 ## 1. 프로젝트 개요
 
