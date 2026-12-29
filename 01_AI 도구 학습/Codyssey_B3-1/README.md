@@ -6,7 +6,7 @@
 
 AWS 서울 리전에 VPC를 만들고 EC2 한 대에 Nginx를 설치해 웹페이지를 배포했습니다. 페이지에서 **서버 상태 확인**을 누르면 `/health`가 열립니다. 외부에서 이 주소를 호출해 **HTTP 200**과 응답 본문 **`OK`**를 함께 확인했습니다.
 
-[외부 접속 화면](docs/evidence/05-external-health.jpg) · [검증 로그](docs/evidence/verification-20261128-225846.txt) · [구성도](docs/architecture.png) · [발표 자료](docs/presentation.html)
+[외부 접속 화면](docs/evidence/05-external-health.jpg) · [검증 로그](docs/evidence/verification-20261128-225846.txt) · [구성도](docs/architecture.png) · [SSH 오류 해결](docs/troubleshooting.md)
 
 <img src="docs/evidence/06-external-website.jpg" alt="Hello, Cloud 메인 페이지와 서버 상태 확인 버튼" width="560">
 
@@ -66,8 +66,9 @@ curl -i --max-time 10 "http://${HOST}/health"
 
 </details>
 
-## 동료 평가 자료
+## 동료 평가 참고 자료
 
-[발표용 HTML](docs/presentation.html)을 내려받아 브라우저에서 열고 좌우 방향키로 이동합니다. [발표 대본](docs/presentation.md)과 [동료 평가 가이드](docs/evaluation-guide.md)에서 설계 이유와 장애 점검 순서를 확인할 수 있습니다.
+- [배포 기록](deployment.md)에서 외부 접속 화면과 서버 구성을 확인할 수 있습니다.
+- [동료 평가 가이드](docs/evaluation-guide.md)에 포트 설정 이유와 접속 장애 점검 순서를 정리했습니다.
 
 저장소의 [보안 그룹 화면](docs/evidence/04-ec2-security.jpg)에는 인바운드 규칙 일부만 보입니다. 전체 규칙과 IAM 정책 원문은 [점검표](docs/final-audit.md)의 추가 확인 항목입니다. [자원 정리 체크리스트](docs/cleanup-checklist.md)에는 실습 자원별 ID와 삭제 순서를 기록했으며, 삭제 완료 및 잔여 자원 확인 기록은 아직 없습니다.
