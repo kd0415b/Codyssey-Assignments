@@ -2,6 +2,8 @@
 import heapq
 import time
 
+NS_PER_SECOND = 1_000_000_000
+
 
 class Node:
     def __init__(self, key, data):
@@ -47,13 +49,16 @@ class HashMap:
 
 
 class Store:
-    def __init__(self, limit=0, clock=time.monotonic):
+    def __init__(self, limit=0, clock=None):
+        if limit < 0:
+            raise ValueError('maxmemory는 0 이상이어야 합니다.')
         self.index = HashMap()
         self.root = Node('', '')  # 양 끝을 연결하는 기준점
         self.root.next = self.root.prev = self.root
         self.used = self.evicted = 0
         self.limit = limit
-        self.clock = clock
+        # 테스트용 시계는 초 단위다. 긴 TTL도 정밀도를 잃지 않게 정수로 계산한다.
+        self.now_ns = time.monotonic_ns if clock is None else lambda: round(clock() * NS_PER_SECOND)
         self.timers = []
 
     def unlink(self, node):
@@ -70,14 +75,25 @@ class Store:
         self.index.remove(node)
         self.unlink(node)
         self.used -= node.size()
+        self._compact_timers()
+
+    def _compact_timers(self):
+        """갱신·삭제로 무효가 된 예약이 쌓일 때만 현재 키로 힙을 다시 만든다."""
+        if not self.index.count:
+            self.timers.clear()
+        elif len(self.timers) > 2 * self.index.count + 64:
+            self.timers = [(n.deadline, n.key) for n in self._nodes()
+                           if n.deadline is not None]
+            heapq.heapify(self.timers)
 
     def purge(self):
-        now = self.clock()
+        now = self.now_ns()
         while self.timers and self.timers[0][0] <= now:
             deadline, key = heapq.heappop(self.timers)
             node = self.index.find(key)
             if node and node.deadline == deadline:
                 self.remove(node)
+        return now
 
     def get(self, key):
         self.purge()
@@ -109,12 +125,26 @@ class Store:
         if seconds <= 0:
             self.remove(node)
         else:
-            node.deadline = self.clock() + seconds
+            node.deadline = self.now_ns() + seconds * NS_PER_SECOND
             heapq.heappush(self.timers, (node.deadline, node.key))
+            self._compact_timers()
         return 1
 
-    def order(self):
+    @staticmethod
+    def ttl(node, now):
+        if node is None:
+            return -2
+        if node.deadline is None:
+            return -1
+        remaining = node.deadline - now
+        return (remaining + NS_PER_SECOND - 1) // NS_PER_SECOND
+
+    def _nodes(self):
         node = self.root.next
         while node is not self.root:
-            yield node.key
+            yield node
             node = node.next
+
+    def order(self):
+        for node in self._nodes():
+            yield node.key

@@ -1,6 +1,6 @@
 import argparse
 import fnmatch
-import math
+import re
 import shlex
 from store import Store
 
@@ -20,18 +20,19 @@ def execute(db, line):
         return f"(error) ERR unknown command '{parts[0]}'"
     if len(args) != ARGS[cmd]:
         return f"(error) ERR wrong number of arguments for '{cmd.lower()}' command"
-    db.purge()
     if cmd == 'SET':
         return db.put(*args)
     if cmd == 'GET':
         value = db.get(args[0])
         return '(nil)' if value is None else repr(value)
+    # TTL 판정과 남은 시간 계산은 같은 시각을 기준으로 한다.
+    now = db.purge()
     if cmd == 'DBSIZE':
         return db.index.count
     if cmd == 'KEYS':
         return sorted(k for k in db.order() if fnmatch.fnmatchcase(k, args[0]))
     if cmd == 'ORDER':
-        return ' → '.join(db.order()) or '(empty)'
+        return ' → '.join(key or '""' for key in db.order()) or '(empty)'
     if cmd == 'INFO':
         if args[0].lower() != 'memory':
             return '(error) ERR syntax error'
@@ -45,6 +46,9 @@ def execute(db, line):
         return int(node is not None)
     if cmd == 'EXPIRE':
         try:
+            # int()만 쓰면 1_0 같은 문자열도 유효한 초로 처리된다.
+            if not re.fullmatch(r'0|-?[1-9][0-9]{0,18}', args[1]):
+                raise ValueError
             seconds = int(args[1])
             if not -(2**63) <= seconds < 2**63:
                 raise ValueError
@@ -52,11 +56,7 @@ def execute(db, line):
             return '(error) ERR value is not an integer or out of range'
         return db.expire(node, seconds)
     if cmd == 'TTL':
-        if not node:
-            return -2
-        if node.deadline is None:
-            return -1
-        return max(0, math.ceil(node.deadline - db.clock()))
+        return db.ttl(node, now)
 
 
 if __name__ == '__main__':
